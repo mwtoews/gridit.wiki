@@ -6,11 +6,11 @@
 3. Create a commit with message, e.g., `git commit -m "RLS: 0.4"`
 4. Create a tag, e.g., `git tag 0.4`
 5. Do a `git push` and `git push --tags` and observe checks in GitHub
-6. It GitHub, draft new release using the existing tag with title, e.g., "Version 0.4" and description from a copy/paste from CHANGELOG.md
+6. In GitHub, draft new release using the existing tag with title, e.g., "Version 0.4" and description from a copy/paste from CHANGELOG.md
 7. Create packages and upload to PyPI using a few commands with a modern Python version:
 ```
 pip install build twine
-rm -rf build
+rm -rf build *.egg-info
 python -m build
 twine check --strict dist/*
 twine upload dist/*
