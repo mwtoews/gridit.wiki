@@ -1,3 +1,15 @@
+# Pre-release steps
+1. Make sure uv is updated
+```
+uv self update
+```
+2. Check and/or upgrade pre-commit checks
+```
+uv run pre-commit autoupdate
+uv run pre-commit run --all
+```
+If there are significant changes, then make a PR, otherwise they can be brought into a release commit.
+
 # Release steps
 1. Edit CHANGELOG.md following [Keep a Changelog guidelines](https://keepachangelog.com/) with:
    * Add new version section at top and date with subsections "Added"/"Changed"/"Fixed" as needed
