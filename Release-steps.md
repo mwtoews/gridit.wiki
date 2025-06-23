@@ -19,11 +19,13 @@ If there are significant changes, then make a PR, otherwise they can be brought 
 4. Create a tag, e.g., `git tag 0.4`
 5. Do a `git push` and `git push --tags` and observe checks in GitHub
 6. In GitHub, draft new release using the existing tag with title, e.g., "Version 0.4" and description from a copy/paste from CHANGELOG.md
-7. Create packages and upload to PyPI using a few commands with a modern Python version:
+7. The workflow should hopefully publish to PyPI. But if not, follow the next section.
+
+# Manual PyPI upload steps
+
 ```
-pip install build twine
-rm -rf build *.egg-info
-python -m build
-twine check --strict dist/*
-twine upload dist/*
+rm -rf dist
+uv build
+uvx twine check --strict dist/*
+uvx twine upload dist/*
 ```
